@@ -1,6 +1,6 @@
 # Simplified Command Module for Learning
 
-This is a simplified version of the embedded system codebase that focuses only on the command module functionality. It removes all the complex modules that aren't essential for understanding how the command system works.
+This is a simplified version of the embedded system codebase that focuses only on the command module functionality. The original files have been updated to remove all the complex modules that aren't essential for understanding how the command system works.
 
 ## What's Included
 
@@ -23,9 +23,16 @@ This is a simplified version of the embedded system codebase that focuses only o
 
 ## How to Use This Simplified Version
 
-### 1. Replace the main files:
-- Replace `Core/Src/main.c` with `Core/Src/main_simple.c`
-- Replace `app1/app_main.c` with `app1/app_main_simple.c`
+### 1. Build and Flash
+The original files have been updated, so you can use your existing build and flash batch files:
+
+```bash
+# Build the simplified version
+ci-cd-tools/build.bat Debug all
+
+# Flash to your device
+ci-cd-tools/flash.bat Debug
+```
 
 ### 2. Available Commands
 The simplified system provides these commands:
@@ -41,14 +48,7 @@ The simplified system provides these commands:
 > main pm                 # Show performance measurements
 > main pm clear           # Clear performance measurements
 
-# Example module commands:
-> example status          # Show example module status
-> example echo <message>  # Echo a message back
-> example add <num1> <num2> # Add two numbers
-> example count           # Show call counter
-> example count reset     # Reset call counter
-> example log             # Show example log level
-> example log debug       # Set example log level to debug
+
 ```
 
 ## Understanding the Command System
@@ -70,13 +70,11 @@ User types command → Console receives input → Console calls cmd_execute() �
 - `console_run()` - Main loop that reads user input
 - `printc()` - Safe printf for console output
 
-**`app1/app_main_simple.c`** - Main application:
+**`app1/app_main.c`** - Main application (updated):
 - Shows how to register commands with the command module
 - Contains example command handlers
 
-**`modules/example/example.c`** - Example module:
-- Demonstrates how to create a new module with commands
-- Shows different command patterns (status, echo, math, counters)
+
 
 ### 3. Command Registration Pattern
 ```c
@@ -145,10 +143,27 @@ The command module automatically provides these features for all registered clie
 
 ## Learning Path
 
-1. **Start with `app_main_simple.c`** - See how a client registers commands
+1. **Start with `app_main.c`** - See how a client registers commands
 2. **Study `cmd.c`** - Understand how commands are parsed and routed
 3. **Look at `console.c`** - See how user input is handled
 4. **Try the commands** - Experiment with the available commands
-5. **Add your own commands** - Modify the example to add new functionality
+5. **Add your own commands** - Modify the main module to add new functionality
 
-This simplified version removes the complexity while keeping all the essential concepts needed to understand the command module architecture.
+## What Was Changed
+
+### Files Updated:
+- **`app1/app_main.c`** - Simplified to only include essential modules
+- **`Core/Src/main.c`** - Removed I2C initialization, simplified GPIO setup
+
+### Files Removed:
+- All the complex modules (blinky, dio, gps_gtu7, i2c, mem, tmphm, tmr, stat) are no longer initialized or used
+
+This simplified version removes the complexity while keeping all the essential concepts needed to understand the command module architecture. You can now build and flash using your existing batch files!
+
+## ✅ Build Status: SUCCESS
+
+The simplified command system builds successfully! You can now:
+
+1. **Build**: `ci-cd-tools/build.bat Debug all`
+2. **Flash**: `ci-cd-tools/flash.bat Debug`
+3. **Test**: Connect to the serial console and try the commands
