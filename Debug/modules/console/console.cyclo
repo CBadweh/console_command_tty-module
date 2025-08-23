@@ -1,5 +1,0 @@
-../modules/console/console.c:62:9:console_get_def_cfg	1
-../modules/console/console.c:72:9:console_init	1
-../modules/console/console.c:82:9:console_run	10
-../modules/console/console.c:127:5:printc	3
-../modules/console/console.c:150:5:vprintc	3
