@@ -1,6 +1,6 @@
 #include "include/command_types.h"
 #include <stdlib.h>
-
+ 
 // External registration functions from examples
 void register_led_commands(void);
 void register_motor_commands(void);

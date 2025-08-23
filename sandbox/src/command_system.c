@@ -1,5 +1,5 @@
 #include "../include/command_types.h"
-
+ 
 // Storage for registered command clients
 static const struct cmd_client_info* clients[MAX_CLIENTS];
 static int32_t num_clients = 0;

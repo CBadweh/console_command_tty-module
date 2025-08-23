@@ -96,3 +96,4 @@ void register_led_commands(void)
 //   led status   -> Calls led_status()
 //   help led     -> Shows help for all LED commands
 // ===================================================================
+
