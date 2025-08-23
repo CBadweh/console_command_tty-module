@@ -15,7 +15,7 @@ Or use the Makefile:
 ```bash
 cd sandbox
 make run
-```
+``` 
 
 ### 2. Try These Commands
 ```

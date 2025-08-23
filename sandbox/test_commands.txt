@@ -1,7 +1,5 @@
-led on
-led blink 5
-motor start 75
-motor direction forward
-motor info
-help led
+help
+motor start
+motor stop
+help motor
 quit

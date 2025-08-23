@@ -13,7 +13,7 @@ int32_t cmd_init(void)
     }
     printf("Command system initialized\n");
     return 0;
-}
+} 
 
 // Register a command client
 int32_t cmd_register(const struct cmd_client_info* client_info)

@@ -1,6 +1,6 @@
 #include "include/command_types.h"
 #include <stdlib.h>
- 
+  
 // External registration functions from examples
 void register_led_commands(void);
 void register_motor_commands(void);
@@ -76,10 +76,8 @@ int main(void)
    > led off                 # Turn LED off
    > led blink               # Blink 3 times (default)
    > led blink 5             # Blink 5 times
-   > motor start             # Start motor at 50% speed
-   > motor start 75          # Start motor at 75% speed
-   > motor direction forward # Set direction
-   > motor info              # Get motor info
+   > motor start             # Start motor
+   > motor stop              # Stop motor
    > help led                # Show LED commands only
    > help motor              # Show motor commands only
    > quit                    # Exit
