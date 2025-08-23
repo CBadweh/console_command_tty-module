@@ -8,9 +8,8 @@ modules/ttys/ttys.o: ../modules/ttys/ttys.c \
  ../Drivers/CMSIS/Include/cmsis_gcc.h \
  ../Drivers/CMSIS/Include/mpu_armv7.h \
  ../Drivers/CMSIS/Device/ST/STM32F4xx/Include/system_stm32f4xx.h \
- C:/Users/Sheen/Desktop/Embedded_System/I2C_tmphm/i2c-class-1-code-master/modules/include/cmd.h \
- C:/Users/Sheen/Desktop/Embedded_System/I2C_tmphm/i2c-class-1-code-master/modules/include/console.h \
- C:/Users/Sheen/Desktop/Embedded_System/I2C_tmphm/i2c-class-1-code-master/modules/include/ttys.h \
+ ../modules/ttys/../include/console_cmd.h \
+ ../modules/ttys/../include/ttys.h \
  C:/Users/Sheen/Desktop/Embedded_System/I2C_tmphm/i2c-class-1-code-master/modules/include/module.h \
  ../Drivers/STM32F4xx_HAL_Driver/Inc/stm32f4xx_ll_cortex.h \
  C:/Users/Sheen/Desktop/Embedded_System/I2C_tmphm/i2c-class-1-code-master/modules/include/tmr.h \
@@ -24,9 +23,8 @@ modules/ttys/ttys.o: ../modules/ttys/ttys.c \
 ../Drivers/CMSIS/Include/cmsis_gcc.h:
 ../Drivers/CMSIS/Include/mpu_armv7.h:
 ../Drivers/CMSIS/Device/ST/STM32F4xx/Include/system_stm32f4xx.h:
-C:/Users/Sheen/Desktop/Embedded_System/I2C_tmphm/i2c-class-1-code-master/modules/include/cmd.h:
-C:/Users/Sheen/Desktop/Embedded_System/I2C_tmphm/i2c-class-1-code-master/modules/include/console.h:
-C:/Users/Sheen/Desktop/Embedded_System/I2C_tmphm/i2c-class-1-code-master/modules/include/ttys.h:
+../modules/ttys/../include/console_cmd.h:
+../modules/ttys/../include/ttys.h:
 C:/Users/Sheen/Desktop/Embedded_System/I2C_tmphm/i2c-class-1-code-master/modules/include/module.h:
 ../Drivers/STM32F4xx_HAL_Driver/Inc/stm32f4xx_ll_cortex.h:
 C:/Users/Sheen/Desktop/Embedded_System/I2C_tmphm/i2c-class-1-code-master/modules/include/tmr.h:

@@ -974,7 +974,6 @@ Discarded input sections
  .group         0x00000000        0xc ./modules/cmd/cmd.o
  .group         0x00000000        0xc ./modules/cmd/cmd.o
  .group         0x00000000        0xc ./modules/cmd/cmd.o
- .group         0x00000000        0xc ./modules/cmd/cmd.o
  .text          0x00000000        0x0 ./modules/cmd/cmd.o
  .data          0x00000000        0x0 ./modules/cmd/cmd.o
  .bss           0x00000000        0x0 ./modules/cmd/cmd.o
@@ -1075,7 +1074,6 @@ Discarded input sections
  .group         0x00000000        0xc ./modules/console/console.o
  .group         0x00000000        0xc ./modules/console/console.o
  .group         0x00000000        0xc ./modules/console/console.o
- .group         0x00000000        0xc ./modules/console/console.o
  .text          0x00000000        0x0 ./modules/console/console.o
  .data          0x00000000        0x0 ./modules/console/console.o
  .bss           0x00000000        0x0 ./modules/console/console.o
@@ -1110,7 +1108,6 @@ Discarded input sections
  .debug_macro   0x00000000      0x146 ./modules/console/console.o
  .debug_macro   0x00000000       0x16 ./modules/console/console.o
  .debug_macro   0x00000000       0x20 ./modules/console/console.o
- .debug_macro   0x00000000       0x10 ./modules/console/console.o
  .debug_macro   0x00000000       0x7c ./modules/console/console.o
  .debug_macro   0x00000000       0x17 ./modules/console/console.o
  .debug_macro   0x00000000      0x118 ./modules/console/console.o
@@ -1187,7 +1184,7 @@ Discarded input sections
                 0x00000000       0x30 ./modules/log/log.o
  .debug_rnglists
                 0x00000000       0x1f ./modules/log/log.o
- .debug_macro   0x00000000      0x238 ./modules/log/log.o
+ .debug_macro   0x00000000      0x23e ./modules/log/log.o
  .debug_macro   0x00000000      0xaf6 ./modules/log/log.o
  .debug_macro   0x00000000       0x58 ./modules/log/log.o
  .debug_macro   0x00000000       0x22 ./modules/log/log.o
@@ -1232,13 +1229,12 @@ Discarded input sections
  .debug_macro   0x00000000      0x1a0 ./modules/log/log.o
  .debug_macro   0x00000000       0x7c ./modules/log/log.o
  .debug_macro   0x00000000       0x3a ./modules/log/log.o
- .debug_line    0x00000000      0x852 ./modules/log/log.o
- .debug_str     0x00000000    0x54ae8 ./modules/log/log.o
+ .debug_line    0x00000000      0x870 ./modules/log/log.o
+ .debug_str     0x00000000    0x54aff ./modules/log/log.o
  .comment       0x00000000       0x44 ./modules/log/log.o
  .debug_frame   0x00000000       0x8c ./modules/log/log.o
  .ARM.attributes
                 0x00000000       0x34 ./modules/log/log.o
- .group         0x00000000        0xc ./modules/tmr/tmr.o
  .group         0x00000000        0xc ./modules/tmr/tmr.o
  .group         0x00000000        0xc ./modules/tmr/tmr.o
  .group         0x00000000        0xc ./modules/tmr/tmr.o
@@ -1368,7 +1364,6 @@ Discarded input sections
  .debug_macro   0x00000000     0xb86c ./modules/tmr/tmr.o
  .debug_macro   0x00000000       0x6d ./modules/tmr/tmr.o
  .debug_macro   0x00000000      0x1a0 ./modules/tmr/tmr.o
- .debug_macro   0x00000000       0x10 ./modules/tmr/tmr.o
  .debug_macro   0x00000000       0x4c ./modules/tmr/tmr.o
  .debug_macro   0x00000000       0x22 ./modules/tmr/tmr.o
  .debug_macro   0x00000000       0x10 ./modules/tmr/tmr.o
@@ -1376,7 +1371,6 @@ Discarded input sections
  .debug_macro   0x00000000       0x17 ./modules/tmr/tmr.o
  .debug_macro   0x00000000      0x118 ./modules/tmr/tmr.o
  .debug_macro   0x00000000       0x7c ./modules/tmr/tmr.o
- .group         0x00000000        0xc ./modules/ttys/ttys.o
  .group         0x00000000        0xc ./modules/ttys/ttys.o
  .group         0x00000000        0xc ./modules/ttys/ttys.o
  .group         0x00000000        0xc ./modules/ttys/ttys.o
@@ -1492,7 +1486,6 @@ Discarded input sections
  .debug_macro   0x00000000     0xb86c ./modules/ttys/ttys.o
  .debug_macro   0x00000000       0x6d ./modules/ttys/ttys.o
  .debug_macro   0x00000000      0x1b5 ./modules/ttys/ttys.o
- .debug_macro   0x00000000       0x10 ./modules/ttys/ttys.o
  .debug_macro   0x00000000       0x4c ./modules/ttys/ttys.o
  .debug_macro   0x00000000       0x16 ./modules/ttys/ttys.o
  .debug_macro   0x00000000       0x7c ./modules/ttys/ttys.o
@@ -2789,7 +2782,7 @@ LOAD C:/ST/STM32CubeIDE_1.17.0/STM32CubeIDE/plugins/com.st.stm32cube.ide.mcu.ext
  .debug_rnglists
                 0x00000546       0xa6 ./modules/ttys/ttys.o
 
-.debug_macro    0x00000000    0x13968
+.debug_macro    0x00000000    0x13942
  .debug_macro   0x00000000      0x146 ./Core/Src/main.o
  .debug_macro   0x00000146      0xaf6 ./Core/Src/main.o
  .debug_macro   0x00000c3c       0x2e ./Core/Src/main.o
@@ -2878,35 +2871,34 @@ LOAD C:/ST/STM32CubeIDE_1.17.0/STM32CubeIDE/plugins/com.st.stm32cube.ide.mcu.ext
  .debug_macro   0x00011b21      0x1b5 ./Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_ll_usart.o
  .debug_macro   0x00011cd6      0x190 ./Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_ll_utils.o
  .debug_macro   0x00011e66       0x5b ./Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_ll_utils.o
- .debug_macro   0x00011ec1      0x272 ./app1/app_main.o
- .debug_macro   0x00012133       0x16 ./app1/app_main.o
- .debug_macro   0x00012149       0x16 ./app1/app_main.o
- .debug_macro   0x0001215f       0x16 ./app1/app_main.o
- .debug_macro   0x00012175       0x20 ./app1/app_main.o
- .debug_macro   0x00012195       0x4c ./app1/app_main.o
- .debug_macro   0x000121e1       0x22 ./app1/app_main.o
- .debug_macro   0x00012203       0x10 ./app1/app_main.o
- .debug_macro   0x00012213       0x7c ./app1/app_main.o
- .debug_macro   0x0001228f       0x17 ./app1/app_main.o
- .debug_macro   0x000122a6      0x118 ./app1/app_main.o
- .debug_macro   0x000123be      0x1a0 ./app1/app_main.o
- .debug_macro   0x0001255e       0x7c ./app1/app_main.o
- .debug_macro   0x000125da      0x2a6 ./modules/cmd/cmd.o
- .debug_macro   0x00012880      0x119 ./modules/cmd/cmd.o
- .debug_macro   0x00012999       0x10 ./modules/cmd/cmd.o
- .debug_macro   0x000129a9      0x27f ./modules/console/console.o
- .debug_macro   0x00012c28       0x58 ./modules/console/console.o
- .debug_macro   0x00012c80       0x46 ./modules/console/console.o
- .debug_macro   0x00012cc6       0x16 ./modules/console/console.o
- .debug_macro   0x00012cdc       0x3a ./modules/console/console.o
- .debug_macro   0x00012d16      0x2b1 ./modules/tmr/tmr.o
- .debug_macro   0x00012fc7       0x61 ./modules/tmr/tmr.o
- .debug_macro   0x00013028      0x34f ./modules/ttys/ttys.o
- .debug_macro   0x00013377       0x16 ./modules/ttys/ttys.o
- .debug_macro   0x0001338d       0xc1 ./modules/ttys/ttys.o
- .debug_macro   0x0001344e      0x51a ./modules/ttys/ttys.o
+ .debug_macro   0x00011ec1      0x268 ./app1/app_main.o
+ .debug_macro   0x00012129       0x16 ./app1/app_main.o
+ .debug_macro   0x0001213f       0x16 ./app1/app_main.o
+ .debug_macro   0x00012155       0x16 ./app1/app_main.o
+ .debug_macro   0x0001216b       0x20 ./app1/app_main.o
+ .debug_macro   0x0001218b       0x4c ./app1/app_main.o
+ .debug_macro   0x000121d7       0x22 ./app1/app_main.o
+ .debug_macro   0x000121f9       0x10 ./app1/app_main.o
+ .debug_macro   0x00012209       0x7c ./app1/app_main.o
+ .debug_macro   0x00012285       0x17 ./app1/app_main.o
+ .debug_macro   0x0001229c      0x118 ./app1/app_main.o
+ .debug_macro   0x000123b4      0x1a0 ./app1/app_main.o
+ .debug_macro   0x00012554       0x7c ./app1/app_main.o
+ .debug_macro   0x000125d0      0x2a3 ./modules/cmd/cmd.o
+ .debug_macro   0x00012873      0x119 ./modules/cmd/cmd.o
+ .debug_macro   0x0001298c      0x27c ./modules/console/console.o
+ .debug_macro   0x00012c08       0x58 ./modules/console/console.o
+ .debug_macro   0x00012c60       0x46 ./modules/console/console.o
+ .debug_macro   0x00012ca6       0x16 ./modules/console/console.o
+ .debug_macro   0x00012cbc       0x3a ./modules/console/console.o
+ .debug_macro   0x00012cf6      0x2ae ./modules/tmr/tmr.o
+ .debug_macro   0x00012fa4       0x61 ./modules/tmr/tmr.o
+ .debug_macro   0x00013005      0x34c ./modules/ttys/ttys.o
+ .debug_macro   0x00013351       0x16 ./modules/ttys/ttys.o
+ .debug_macro   0x00013367       0xc1 ./modules/ttys/ttys.o
+ .debug_macro   0x00013428      0x51a ./modules/ttys/ttys.o
 
-.debug_line     0x00000000     0x8aff
+.debug_line     0x00000000     0x8b8c
  .debug_line    0x00000000      0xb13 ./Core/Src/main.o
  .debug_line    0x00000b13      0x6dc ./Core/Src/stm32f4xx_it.o
  .debug_line    0x000011ef      0x8a8 ./Core/Src/syscalls.o
@@ -2918,13 +2910,13 @@ LOAD C:/ST/STM32CubeIDE_1.17.0/STM32CubeIDE/plugins/com.st.stm32cube.ide.mcu.ext
  .debug_line    0x000034d7      0x984 ./Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_ll_rcc.o
  .debug_line    0x00003e5b      0x761 ./Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_ll_usart.o
  .debug_line    0x000045bc      0x9e7 ./Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_ll_utils.o
- .debug_line    0x00004fa3      0x8a5 ./app1/app_main.o
- .debug_line    0x00005848      0xbb4 ./modules/cmd/cmd.o
- .debug_line    0x000063fc      0x9bb ./modules/console/console.o
- .debug_line    0x00006db7      0xbf4 ./modules/tmr/tmr.o
- .debug_line    0x000079ab     0x1154 ./modules/ttys/ttys.o
+ .debug_line    0x00004fa3      0x8c5 ./app1/app_main.o
+ .debug_line    0x00005868      0xbc9 ./modules/cmd/cmd.o
+ .debug_line    0x00006431      0x9de ./modules/console/console.o
+ .debug_line    0x00006e0f      0xc09 ./modules/tmr/tmr.o
+ .debug_line    0x00007a18     0x1174 ./modules/ttys/ttys.o
 
-.debug_str      0x00000000    0x65ecc
+.debug_str      0x00000000    0x65ec7
  .debug_str     0x00000000    0x5a6fa ./Core/Src/main.o
                               0x5a93f (size before relaxing)
  .debug_str     0x0005a6fa       0xad ./Core/Src/stm32f4xx_it.o
@@ -2947,16 +2939,16 @@ LOAD C:/ST/STM32CubeIDE_1.17.0/STM32CubeIDE/plugins/com.st.stm32cube.ide.mcu.ext
                               0x5584f (size before relaxing)
  .debug_str     0x000619aa     0x1552 ./Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_ll_utils.o
                               0x563e0 (size before relaxing)
- .debug_str     0x00062efc      0xa99 ./app1/app_main.o
-                              0x549c6 (size before relaxing)
- .debug_str     0x00063995      0x8cd ./modules/cmd/cmd.o
-                              0x552a4 (size before relaxing)
- .debug_str     0x00064262      0x559 ./modules/console/console.o
-                              0x5565d (size before relaxing)
- .debug_str     0x000647bb      0x1de ./modules/tmr/tmr.o
-                              0x54bec (size before relaxing)
- .debug_str     0x00064999     0x1533 ./modules/ttys/ttys.o
-                              0x580c2 (size before relaxing)
+ .debug_str     0x00062efc      0xa94 ./app1/app_main.o
+                              0x549c1 (size before relaxing)
+ .debug_str     0x00063990      0x8cd ./modules/cmd/cmd.o
+                              0x5529f (size before relaxing)
+ .debug_str     0x0006425d      0x559 ./modules/console/console.o
+                              0x55658 (size before relaxing)
+ .debug_str     0x000647b6      0x1de ./modules/tmr/tmr.o
+                              0x54be7 (size before relaxing)
+ .debug_str     0x00064994     0x1533 ./modules/ttys/ttys.o
+                              0x580bd (size before relaxing)
 
 .comment        0x00000000       0x43
  .comment       0x00000000       0x43 ./Core/Src/main.o

@@ -1,4 +1,4 @@
-../modules/cmd/cmd.c:42:9:cmd_init	16	static
-../modules/cmd/cmd.c:51:9:cmd_register	24	static
-../modules/cmd/cmd.c:67:9:cmd_execute	80	static
-../modules/cmd/cmd.c:164:9:cmd_parse_args	40	static
+../modules/cmd/cmd.c:41:9:cmd_init	16	static
+../modules/cmd/cmd.c:50:9:cmd_register	24	static
+../modules/cmd/cmd.c:66:9:cmd_execute	80	static
+../modules/cmd/cmd.c:163:9:cmd_parse_args	40	static

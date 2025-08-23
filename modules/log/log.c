@@ -40,7 +40,7 @@
 #include <stdarg.h>
 #include <stdio.h>
 
-#include "console.h"
+#include "../include/console_cmd.h"
 #include "module.h"
 #include "tmr.h"
 #include "log.h"

@@ -13,8 +13,7 @@
 #include <stdio.h>
 #include <string.h>
 
-#include "cmd.h"
-#include "console.h"
+#include "../modules/include/console_cmd.h"
 #include "module.h"
 #include "ttys.h"
 

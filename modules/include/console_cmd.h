@@ -1,10 +1,10 @@
-#ifndef _CMD_H_
-#define _CMD_H_
+#ifndef _CONSOLE_CMD_H_
+#define _CONSOLE_CMD_H_
 
 /*
- * @brief Interface declaration of cmd module.
+ * @brief Combined interface declaration of console and cmd modules.
  *
- * See implementation file for information about this module.
+ * This file combines the interfaces for both console and command modules.
  *
  * MIT License
  * 
@@ -29,7 +29,33 @@
  * SOFTWARE.
  */
 
+#include <stdarg.h>
 #include <stdint.h>
+
+#include "ttys.h"
+
+// ============================================================================
+// CONSOLE MODULE INTERFACE
+// ============================================================================
+
+struct console_cfg
+{
+    enum ttys_instance_id ttys_instance_id;
+};
+
+// Core console module interface functions.
+int32_t console_get_def_cfg(struct console_cfg* cfg);
+int32_t console_init(struct console_cfg* cfg);
+int32_t console_run(void);
+
+// Console output APIs.
+int	printc(const char* fmt, ...)
+    __attribute__((__format__ (__printf__, 1, 2)));
+int	vprintc(const char* fmt, va_list args);
+
+// ============================================================================
+// CMD MODULE INTERFACE
+// ============================================================================
 
 // Number of clients supported.
 #define CMD_MAX_CLIENTS  10
@@ -47,11 +73,14 @@ struct cmd_cmd_info {
 // Information provided by the client.
 // - Command base name
 // - Command set info.
-
 struct cmd_client_info {
     const char* const name;          // Client name (first command line token)
     const int32_t num_cmds;          // Number of commands.
     const struct cmd_cmd_info* const cmds; // Pointer to array of command info
+    int32_t* const log_level_ptr;    // Pointer to log level variable (optional)
+    const int32_t num_u16_pms;       // Number of performance metrics
+    uint16_t* const u16_pms;         // Array of performance metrics
+    const char* const* const u16_pm_names; // Names of performance metrics
 };
 
 struct cmd_arg_val {
@@ -71,14 +100,14 @@ struct cmd_cfg {
     // FUTURE
 };
 
-// Core module interface functions.
+// Core cmd module interface functions.
 int32_t cmd_init(struct cmd_cfg* cfg);
 
-// Other APIs.
+// Other cmd APIs.
 // Note: cmd_register() keeps a copy of the client_info pointer.
 int32_t cmd_register(const struct cmd_client_info* client_info);
 int32_t cmd_execute(char* bfr);
 int32_t cmd_parse_args(int32_t argc, const char** argv, const char* fmt,
                        struct cmd_arg_val* arg_vals);
 
-#endif // _CMD_H_
+#endif // _CONSOLE_CMD_H_

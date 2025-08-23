@@ -15,8 +15,7 @@
 #include <stdlib.h>
 #include <string.h>
 
-#include "cmd.h"
-#include "console.h"
+#include "../include/console_cmd.h"
 #include "module.h"
 
 ////////////////////////////////////////////////////////////////////////////////

@@ -16,9 +16,8 @@
 #include <stdio.h>
 #include <string.h>
 
-#include "cmd.h"
 #include "config.h"
-#include "console.h"
+#include "../include/console_cmd.h"
 #include "log.h"
 #include "module.h"
 #include "ttys.h"

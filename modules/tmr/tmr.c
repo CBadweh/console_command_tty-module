@@ -54,8 +54,7 @@
 
 #include "stm32f4xx_ll_cortex.h"
 
-#include "cmd.h"
-#include "console.h"
+#include "../include/console_cmd.h"
 #include "module.h"
 #include "tmr.h"
 
