@@ -1,3 +1,3 @@
-../app1/app_main.c:62:6:app_main	16	static
-../app1/app_main.c:97:16:cmd_main_status	16	static
-../app1/app_main.c:116:16:cmd_main_hello	16	static
+../app1/app_main.c:58:6:app_main	16	static
+../app1/app_main.c:93:16:cmd_main_status	16	static
+../app1/app_main.c:112:16:cmd_main_hello	16	static

@@ -1,6 +1,4 @@
-../modules/cmd/cmd.c:56:9:cmd_init	1
-../modules/cmd/cmd.c:65:9:cmd_register	3
-../modules/cmd/cmd.c:81:9:cmd_execute	57
-../modules/cmd/cmd.c:278:9:cmd_parse_args	18
-../modules/cmd/cmd.c:366:20:log_level_str	2
-../modules/cmd/cmd.c:376:16:log_level_int	3
+../modules/cmd/cmd.c:42:9:cmd_init	1
+../modules/cmd/cmd.c:51:9:cmd_register	3
+../modules/cmd/cmd.c:67:9:cmd_execute	25
+../modules/cmd/cmd.c:164:9:cmd_parse_args	18

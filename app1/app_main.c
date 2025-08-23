@@ -15,7 +15,6 @@
 
 #include "cmd.h"
 #include "console.h"
-#include "log.h"
 #include "module.h"
 #include "ttys.h"
 
@@ -29,8 +28,6 @@ static int32_t cmd_main_hello();
 ////////////////////////////////////////////////////////////////////////////////
 // Private (static) variables
 ////////////////////////////////////////////////////////////////////////////////
-
-static int32_t log_level = LOG_DEFAULT;
 
 static struct cmd_cmd_info cmds[] = {
     {
@@ -49,7 +46,6 @@ static struct cmd_client_info cmd_info = {
     .name = "main",
     .num_cmds = 2,
     .cmds = cmds,
-    .log_level_ptr = &log_level,
 };
 
 ////////////////////////////////////////////////////////////////////////////////

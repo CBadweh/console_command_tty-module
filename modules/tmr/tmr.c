@@ -56,7 +56,6 @@
 
 #include "cmd.h"
 #include "console.h"
-#include "log.h"
 #include "module.h"
 #include "tmr.h"
 
@@ -113,13 +112,10 @@ static struct cmd_cmd_info cmds[] = {
     },
 };
 
-static int32_t log_level = LOG_DEFAULT;
-
 static struct cmd_client_info cmd_info = {
     .name = "tmr",
     .num_cmds = ARRAY_SIZE(cmds),
     .cmds = cmds,
-    .log_level_ptr = &log_level,
 };
 
 ////////////////////////////////////////////////////////////////////////////////
@@ -143,7 +139,6 @@ static struct cmd_client_info cmd_info = {
  */
 int32_t tmr_init(struct tmr_cfg* cfg)
 {
-    log_debug("In tmr_init()\n");
     memset(&tmrs, 0, sizeof(tmrs));
     LL_SYSTICK_EnableIT();
     return 0;
@@ -160,10 +155,8 @@ int32_t tmr_start(void)
 {
     int32_t result;
 
-    log_debug("In tmr_start()\n");
     result = cmd_register(&cmd_info);
     if (result < 0) {
-        log_error("tmr_start: cmd error %d\n", result);
         return MOD_ERR_RESOURCE;
     }
     return 0;
@@ -260,7 +253,6 @@ int32_t tmr_inst_get(uint32_t ms)
         }
     }
     // Out of timers.
-    log_error("Out of timers\n");
     return MOD_ERR_RESOURCE;
 }
 
@@ -516,7 +508,5 @@ static int32_t cmd_tmr_test(int32_t argc, const char** argv)
  */
 static enum tmr_cb_action test_cb_func(int32_t tmr_id, uint32_t user_data)
 {
-    log_debug("test_cb_func(tmr_id=%d user_data=%lu\n",
-              tmr_id, user_data);
     return user_data == 0 ? TMR_CB_RESTART : TMR_CB_NONE;
 }

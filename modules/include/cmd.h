@@ -47,17 +47,11 @@ struct cmd_cmd_info {
 // Information provided by the client.
 // - Command base name
 // - Command set info.
-// - Pointer to log level variable (optional).
-// - Performance measurement info (optional).
 
 struct cmd_client_info {
     const char* const name;          // Client name (first command line token)
     const int32_t num_cmds;          // Number of commands.
     const struct cmd_cmd_info* const cmds; // Pointer to array of command info
-    int32_t* const log_level_ptr;    // Pointer to log level variable (or NULL)
-    const int32_t num_u16_pms;       // Number of pm values.
-    uint16_t* const u16_pms;         // Pointer to array of pm values
-    const char* const* const u16_pm_names; // Pointer to array of pm names
 };
 
 struct cmd_arg_val {

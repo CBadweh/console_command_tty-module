@@ -70,7 +70,6 @@
 
 #include "cmd.h"
 #include "console.h"
-#include "log.h"
 #include "module.h"
 #include "tmr.h"
 #include "ttys.h"
@@ -137,7 +136,7 @@ static int32_t cmd_ttys_test(int32_t argc, const char** argv);
 
 static struct ttys_state ttys_states[TTYS_NUM_INSTANCES];
 
-static int32_t log_level = LOG_DEFAULT;
+
 
 // Storage for performance measurements.
 static uint16_t cnts_u16[NUM_U16_PMS];
@@ -171,7 +170,6 @@ static struct cmd_client_info cmd_info = {
     .name = "ttys",
     .num_cmds = ARRAY_SIZE(cmds),
     .cmds = cmds,
-    .log_level_ptr = &log_level,
     .num_u16_pms = NUM_U16_PMS,
     .u16_pms = cnts_u16,
     .u16_pm_names = cnts_u16_names,
@@ -286,7 +284,6 @@ int32_t ttys_start(enum ttys_instance_id instance_id)
 
     result = cmd_register(&cmd_info);
     if (result < 0) {
-        log_error("ttys_start: cmd error %d\n", result);
         return MOD_ERR_RESOURCE;
     }
 

@@ -17,7 +17,6 @@
 
 #include "cmd.h"
 #include "console.h"
-#include "log.h"
 #include "module.h"
 
 ////////////////////////////////////////////////////////////////////////////////
@@ -27,24 +26,11 @@
 #define MAX_CMD_TOKENS 10
 
 ////////////////////////////////////////////////////////////////////////////////
-// Private (static) function declarations
-////////////////////////////////////////////////////////////////////////////////
-
-static const char* log_level_str(int32_t level);
-static int32_t log_level_int(const char* level_name);
-
-////////////////////////////////////////////////////////////////////////////////
 // Private (static) variables
 ////////////////////////////////////////////////////////////////////////////////
 
 // Client info array
 static const struct cmd_client_info* client_info[CMD_MAX_CLIENTS];
-
-static int32_t log_level = LOG_DEFAULT;
-
-static const char* log_level_names[] = {
-    LOG_LEVEL_NAMES_CSV
-};
 
 ////////////////////////////////////////////////////////////////////////////////
 // Public (global) functions
@@ -116,41 +102,6 @@ int32_t cmd_execute(char* bfr)
     if (num_tokens == 0)
         return 0;
 
-    // Handle wild card commands
-    if (strcmp("*", tokens[0]) == 0) {
-        if (num_tokens < 2) {
-            printc("Wildcard missing command\n");
-            return MOD_ERR_BAD_CMD;
-        } 
-        if (strcasecmp(tokens[1], "log") == 0) {
-            int32_t log_level = 0;
-            if (num_tokens == 3) {
-                log_level = log_level_int(tokens[2]);
-                if (log_level < 0) {
-                    printc("Invalid log level: %s\n", tokens[2]);
-                    return MOD_ERR_ARG;
-                }
-            } else if (num_tokens > 3) {
-                printc("Invalid arguments\n");
-                return MOD_ERR_ARG;
-            }
-            for (idx = 0;
-                 idx < CMD_MAX_CLIENTS && client_info[idx] != NULL;
-                 idx++) {
-                ci = client_info[idx];
-                if (ci->log_level_ptr != NULL) {
-                    if (num_tokens == 3) {
-                        *ci->log_level_ptr = log_level;
-                    } else {
-                        printc("Log level for %s = %s\n", ci->name,
-                               log_level_str(*ci->log_level_ptr));
-                    }
-                }
-            }
-        }
-        return 0;
-    }
-
     // Handle top-level help.
     if (strcasecmp("help", tokens[0]) == 0 ||
         strcasecmp("?", tokens[0]) == 0) {
@@ -165,17 +116,8 @@ int32_t cmd_execute(char* bfr)
                 cci = &ci->cmds[idx2];
                 printc("%s%s", idx2 == 0 ? "" : ", ", cci->name);
             }
-            // If client provided log level, include log command.
-            if (ci->log_level_ptr)
-                printc("%s%s", idx2 == 0 ? "" : ", ", "log");
-
-            // If client provided pm info, include pm command.
-            if (ci->num_u16_pms > 0)
-                printc("%s%s", idx2 == 0 ? "" : ", ", "pm");
-
             printc(")\n");
         }
-        printc("\nLog levels are: %s\n", LOG_LEVEL_NAMES);
         return 0;
     }
 
@@ -194,65 +136,9 @@ int32_t cmd_execute(char* bfr)
         // Handle help command directly.
         if (strcasecmp(tokens[1], "help") == 0 ||
             strcasecmp(tokens[1], "?") == 0) {
-            log_debug("Handle client help\n");
             for (idx2 = 0; idx2 < ci->num_cmds; idx2++) {
                 cci = &ci->cmds[idx2];
                 printc("%s %s: %s\n", ci->name, cci->name, cci->help);
-            }
-
-            // If client provided log level, print help for log command.
-            if (ci->log_level_ptr) {
-                printc("%s log: set or get log level, args: [level]\n",
-                       ci->name);
-            }
-
-            // If client provided pm info, print help for pm command.
-            if (ci->num_u16_pms > 0)
-                printc("%s pm: get or clear performance measurements, "
-                       "args: [clear]\n", ci->name);
-
-            if (ci->log_level_ptr)
-                printc("\nLog levels are: %s\n", LOG_LEVEL_NAMES);
-
-            return 0;
-        }
-
-        // Handle log command directly.
-        if (strcasecmp(tokens[1], "log") == 0) {
-            log_debug("Handle command log\n");
-            if (ci->log_level_ptr) {
-                if (num_tokens < 3) {
-                    printc("Log level for %s = %s\n", ci->name,
-                           log_level_str(*ci->log_level_ptr));
-                } else {
-                    int32_t log_level = log_level_int(tokens[2]);
-                    if (log_level < 0) {
-                        printc("Invalid log level: %s\n", tokens[2]);
-                        return MOD_ERR_ARG;
-                    }
-                    *ci->log_level_ptr = log_level;
-                }
-            }
-            return 0;
-        }
-
-        // Handle pm command directly.
-        if (strcasecmp(tokens[1], "pm") == 0) {
-            bool clear = ((num_tokens >= 3) &&
-                          (strcasecmp(tokens[2], "clear") == 0));
-            if (ci->num_u16_pms > 0) {
-                if (clear)
-                    printc("Clearing performance measurements for %s\n",
-                           ci->name);
-                else
-                    printc("%s:\n", ci->name);
-                for (idx2 = 0; idx2 < ci->num_u16_pms; idx2++) {
-                    if (clear)
-                        ci->u16_pms[idx2] = 0;
-                    else
-                        printc("  %s: %d\n", ci->u16_pm_names[idx2],
-                               ci->u16_pms[idx2]);
-                }
             }
             return 0;
         }
@@ -354,35 +240,4 @@ int32_t cmd_parse_args(int32_t argc, const char** argv, const char* fmt,
         return MOD_ERR_BAD_CMD;
     }
     return arg_cnt;
-}
-
-////////////////////////////////////////////////////////////////////////////////
-// Private (static) functions
-////////////////////////////////////////////////////////////////////////////////
-
-/*
- * @brief Convert integer log level to a string.
- */
-static const char* log_level_str(int32_t level)
-{
-    if (level < ARRAY_SIZE(log_level_names))
-        return log_level_names[level];
-    return "INVALID";
-}
-
-/*
- * @brief Convert log level string to an int.
- */
-static int32_t log_level_int(const char* level_name)
-{
-    int32_t level;
-    int32_t rc = -1;
-
-    for (level = 0; level < ARRAY_SIZE(log_level_names); level++) {
-        if (strcasecmp(level_name, log_level_names[level]) == 0) {
-            rc = level;
-            break;
-        }
-    }
-    return rc;
 }
