@@ -27,16 +27,9 @@ Core/Src \
 Core/Startup \
 Drivers/STM32F4xx_HAL_Driver/Src \
 app1 \
-modules/blinky \
 modules/cmd \
 modules/console \
-modules/dio \
-modules/gps_gtu7 \
-modules/i2c \
 modules/log \
-modules/mem \
-modules/stat \
-modules/tmphm \
 modules/tmr \
 modules/ttys \
 
