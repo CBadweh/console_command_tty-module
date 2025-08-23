@@ -67,7 +67,7 @@ void app_main(void)
     
     cmd_init(NULL);
     
-    console_get_def_cfg(&console_cfg);
+    console_get_def_cfg(&console_cfg); // 
     console_init(&console_cfg);
 
     // Start modules
