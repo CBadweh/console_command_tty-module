@@ -3,6 +3,7 @@
   
 // External registration functions from examples
 void register_led_commands(void);
+void register_motor_commands(void);
 
 // Simple console simulation
 void run_console(void)
@@ -52,6 +53,7 @@ int main(void)
     // Step 2: Register command modules
     printf("\nRegistering command modules...\n");
     register_led_commands();
+    register_motor_commands();
     
     printf("\nAll modules registered!\n");
     

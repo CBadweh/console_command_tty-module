@@ -10,7 +10,8 @@ INCLUDEDIR = include
 # Source files
 SOURCES = main.c \
           $(SRCDIR)/command_system.c \
-          $(EXAMPLEDIR)/led_example.c
+          $(EXAMPLEDIR)/led_example.c \
+          $(EXAMPLEDIR)/motor_example.c
 
 # Object files
 OBJECTS = $(SOURCES:.c=.o)
