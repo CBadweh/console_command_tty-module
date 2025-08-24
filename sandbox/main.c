@@ -3,7 +3,6 @@
   
 // External registration functions from examples
 void register_led_commands(void);
-void register_motor_commands(void);
 
 // Simple console simulation
 void run_console(void)
@@ -53,7 +52,6 @@ int main(void)
     // Step 2: Register command modules
     printf("\nRegistering command modules...\n");
     register_led_commands();
-    register_motor_commands();
     
     printf("\nAll modules registered!\n");
     
@@ -67,7 +65,7 @@ int main(void)
 === How to Use This Sandbox ===
 
 1. Compile and run:
-   gcc -o sandbox main.c src/command_system.c examples/led_example.c examples/motor_example.c
+   gcc -o sandbox main.c src/command_system.c examples/led_example.c
    ./sandbox
 
 2. Try these commands:
@@ -76,10 +74,7 @@ int main(void)
    > led off                 # Turn LED off
    > led blink               # Blink 3 times (default)
    > led blink 5             # Blink 5 times
-   > motor start             # Start motor
-   > motor stop              # Stop motor
    > help led                # Show LED commands only
-   > help motor              # Show motor commands only
    > quit                    # Exit
 
 3. Explore the code:
@@ -88,7 +83,7 @@ int main(void)
    - Try adding your own commands!
 
 4. Key Learning Points:
-   - Each module (led, motor) is a "client"
+   - Each module (led) is a "client"
    - Each client has multiple commands
    - Commands are registered with the system
    - Users type: <client> <command> [arguments]
@@ -98,7 +93,6 @@ int main(void)
 main.c
 ├── Initializes command system
 ├── Registers LED commands
-├── Registers motor commands
 └── Runs console loop
 
 Command System (src/command_system.c)
@@ -113,9 +107,5 @@ LED Module (examples/led_example.c)
 ├── Creates client structure
 └── Registers with system
 
-Motor Module (examples/motor_example.c)
-├── Defines motor functions
-├── Creates command array
-├── Creates client structure
-└── Registers with system
+
 */
