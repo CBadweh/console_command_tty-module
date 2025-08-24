@@ -18,16 +18,6 @@ int32_t cmd_init(void)
 // Register a command client
 int32_t cmd_register(const struct cmd_client_info* client_info)
 {
-    if (num_clients >= MAX_CLIENTS) {
-        printf("Error: Too many clients registered\n");
-        return -1;
-    }
-    
-    if (client_info == NULL) {
-        printf("Error: NULL client info\n");
-        return -1;
-    }
-    
     clients[num_clients] = client_info;
     num_clients++;
     
@@ -65,14 +55,21 @@ int32_t cmd_execute(const char* command_line)
     }
     
     // Handle built-in commands
-    if (strcmp(tokens[0], "help") == 0) {
-        if (argc == 1) {
-            cmd_list_all();
-        } else {
-            print_help(tokens[1]);
+if (strcmp(tokens[0], "help") == 0) {
+    if (argc == 1) {
+        // Show all clients
+        for (int i = 0; i < num_clients; i++) {
+            print_help(clients[i]->name);
         }
-        return 0;
+        printf("\nBuilt-in commands:\n");
+        printf("  help - Show this help\n");
+        printf("  help <client> - Show help for specific client\n");
+        printf("\n");
+    } else {
+        print_help(tokens[1]);
     }
+    return 0;
+}
     
     // Find the client
     const char* client_name = tokens[0];
@@ -80,8 +77,6 @@ int32_t cmd_execute(const char* command_line)
         if (strcmp(clients[i]->name, client_name) == 0) {
             // Found the client, now find the command
             if (argc < 2) {
-                printf("Usage: %s <command>\n", client_name);
-                print_help(client_name);
                 return -1;
             }
             
@@ -93,35 +88,14 @@ int32_t cmd_execute(const char* command_line)
                 }
             }
             
-            printf("Unknown command '%s' for client '%s'\n", cmd_name, client_name);
-            print_help(client_name);
             return -1;
         }
     }
     
-    printf("Unknown client '%s'\n", client_name);
-    printf("Type 'help' to see available commands\n");
     return -1;
 }
 
-// List all registered commands
-void cmd_list_all(void)
-{
-    printf("\n=== Available Commands ===\n");
-    for (int i = 0; i < num_clients; i++) {
-        printf("\n%s:\n", clients[i]->name);
-        for (int j = 0; j < clients[i]->num_cmds; j++) {
-            printf("  %s %s - %s\n", 
-                   clients[i]->name,
-                   clients[i]->cmds[j].name,
-                   clients[i]->cmds[j].help);
-        }
-    }
-    printf("\nBuilt-in commands:\n");
-    printf("  help - Show this help\n");
-    printf("  help <client> - Show help for specific client\n");
-    printf("\n");
-}
+
 
 // Print help for a specific client
 void print_help(const char* client_name)

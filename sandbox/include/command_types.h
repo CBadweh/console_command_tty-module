@@ -30,7 +30,6 @@ struct cmd_client_info {
 int32_t cmd_init(void);
 int32_t cmd_register(const struct cmd_client_info* client_info);
 int32_t cmd_execute(const char* command_line);
-void cmd_list_all(void);
 
 // Helper functions
 void print_help(const char* client_name);
