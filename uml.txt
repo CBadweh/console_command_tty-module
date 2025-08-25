@@ -1,0 +1,91 @@
+classDiagram
+    %% Main Application
+    class Main {
+        +main() : int
+        +run_console() : void
+        -register_led_commands() : void
+        -register_motor_commands() : void
+    }
+
+    %% Command System Core
+    class CommandSystem {
+        -clients[MAX_CLIENTS] : cmd_client_info*
+        -num_clients : int32_t
+        +cmd_init() : int32_t
+        +cmd_register(client_info) : int32_t
+        +cmd_execute(command_line) : int32_t
+        +parse_command(input, tokens, max_tokens) : int32_t
+        +print_help(client_name) : void
+    }
+
+    %% Data Structures
+    class cmd_cmd_info {
+        +name : const char*
+        +func : cmd_func
+        +help : const char*
+    }
+
+    class cmd_client_info {
+        +name : const char*
+        +num_cmds : int32_t
+        +cmds : cmd_cmd_info*
+    }
+
+    %% LED Module
+    class LEDModule {
+        -led_commands[] : cmd_cmd_info
+        -led_client : cmd_client_info
+        +register_led_commands() : void
+        -led_on(argc, argv) : int32_t
+        -led_off(argc, argv) : int32_t
+        -led_blink(argc, argv) : int32_t
+        -led_status(argc, argv) : int32_t
+    }
+
+    %% Motor Module
+    class MotorModule {
+        -motor_commands[] : cmd_cmd_info
+        -motor_client : cmd_client_info
+        +register_motor_commands() : void
+        -motor_start(argc, argv) : int32_t
+        -motor_stop(argc, argv) : int32_t
+        -motor_direction(argc, argv) : int32_t
+        -motor_info(argc, argv) : int32_t
+    }
+
+    %% Function Pointer Type
+    class cmd_func {
+        <<typedef>>
+        int32_t(*)(int32_t, const char**)
+    }
+
+    %% Relationships
+    Main --> CommandSystem : uses
+    Main --> LEDModule : registers
+    Main --> MotorModule : registers
+    
+    CommandSystem --> cmd_client_info : stores
+    cmd_client_info --> cmd_cmd_info : contains
+    
+    LEDModule --> cmd_client_info : creates
+    LEDModule --> cmd_cmd_info : creates
+    LEDModule --> cmd_func : implements
+    
+    MotorModule --> cmd_client_info : creates
+    MotorModule --> cmd_cmd_info : creates
+    MotorModule --> cmd_func : implements
+    
+    cmd_cmd_info --> cmd_func : uses
+
+    %% Notes
+    note for Main "Entry point that initializes\ncommand system and registers\nLED and Motor modules"
+    
+    note for CommandSystem "Core command processing\nengine that manages\nregistered clients and\nexecutes commands"
+    
+    note for LEDModule "LED command module with\n4 commands: on, off, blink, status"
+    
+    note for MotorModule "Motor command module with\n4 commands: start, stop,\ndirection, info"
+    
+    note for cmd_client_info "Represents a command\nclient/module with\nmultiple commands"
+    
+    note for cmd_cmd_info "Represents a single\ncommand with name,\nfunction pointer, and help"

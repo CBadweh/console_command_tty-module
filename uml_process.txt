@@ -1,0 +1,86 @@
+sequenceDiagram
+    participant User
+    participant Main
+    participant CommandSystem
+    participant LEDModule
+    participant MotorModule
+
+    %% Initialization Phase
+    Note over Main, MotorModule: Application Startup and Registration
+    Main->>CommandSystem: cmd_init()
+    CommandSystem-->>Main: System initialized
+    
+    Main->>LEDModule: register_led_commands()
+    LEDModule->>CommandSystem: cmd_register(&led_client)
+    Note right of LEDModule: Registers 4 commands:<br/>on, off, blink, status
+    CommandSystem-->>LEDModule: Client 'led' registered
+    
+    Main->>MotorModule: register_motor_commands()
+    MotorModule->>CommandSystem: cmd_register(&motor_client)
+    Note right of MotorModule: Registers 4 commands:<br/>start, stop, direction, info
+    CommandSystem-->>MotorModule: Client 'motor' registered
+    
+    Main-->>User: Console ready - type commands
+
+    %% Console Loop - LED Commands
+    Note over User, MotorModule: Console Command Processing
+    User->>Main: "led on"
+    Main->>CommandSystem: cmd_execute("led on")
+    CommandSystem->>CommandSystem: parse_command("led on")
+    CommandSystem->>CommandSystem: Find client "led"
+    CommandSystem->>CommandSystem: Find command "on"
+    CommandSystem->>LEDModule: led_on(2, ["led", "on"])
+    LEDModule-->>CommandSystem: "🔴 LED turned ON!"
+    CommandSystem-->>Main: Command executed
+    Main-->>User: Display result
+
+    User->>Main: "led blink 5"
+    Main->>CommandSystem: cmd_execute("led blink 5")
+    CommandSystem->>CommandSystem: parse_command("led blink 5")
+    CommandSystem->>CommandSystem: Find client "led"
+    CommandSystem->>CommandSystem: Find command "blink"
+    CommandSystem->>LEDModule: led_blink(3, ["led", "blink", "5"])
+    LEDModule-->>CommandSystem: "💡 LED blinking 5 times"
+    CommandSystem-->>Main: Command executed
+    Main-->>User: Display result
+
+    %% Console Loop - Motor Commands
+    User->>Main: "motor start 75"
+    Main->>CommandSystem: cmd_execute("motor start 75")
+    CommandSystem->>CommandSystem: parse_command("motor start 75")
+    CommandSystem->>CommandSystem: Find client "motor"
+    CommandSystem->>CommandSystem: Find command "start"
+    CommandSystem->>MotorModule: motor_start(3, ["motor", "start", "75"])
+    MotorModule-->>CommandSystem: "🔄 Motor started at 75% speed"
+    CommandSystem-->>Main: Command executed
+    Main-->>User: Display result
+
+    User->>Main: "motor direction forward"
+    Main->>CommandSystem: cmd_execute("motor direction forward")
+    CommandSystem->>CommandSystem: parse_command("motor direction forward")
+    CommandSystem->>CommandSystem: Find client "motor"
+    CommandSystem->>CommandSystem: Find command "direction"
+    CommandSystem->>MotorModule: motor_direction(3, ["motor", "direction", "forward"])
+    MotorModule-->>CommandSystem: "➡️ Motor direction: FORWARD"
+    CommandSystem-->>Main: Command executed
+    Main-->>User: Display result
+
+    %% Help Commands
+    User->>Main: "help led"
+    Main->>CommandSystem: cmd_execute("help led")
+    CommandSystem->>CommandSystem: Handle built-in "help" command
+    CommandSystem->>CommandSystem: print_help("led")
+    CommandSystem-->>Main: LED command help displayed
+    Main-->>User: Show LED command help
+
+    User->>Main: "help"
+    Main->>CommandSystem: cmd_execute("help")
+    CommandSystem->>CommandSystem: Handle built-in "help" command
+    CommandSystem->>CommandSystem: Show all registered clients
+    CommandSystem-->>Main: All command help displayed
+    Main-->>User: Show all available commands
+
+    %% Exit
+    User->>Main: "quit"
+    Main->>Main: Exit console loop
+    Main-->>User: "Goodbye!"
